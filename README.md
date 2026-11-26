@@ -114,7 +114,9 @@ http://localhost:5173
 | `*`                         | Not-found page    | Public         |
 
 
-## User Stories
+## ERD
+![ERD Diagram](image.png)
+
 ## User Stories
 1. As a Technicain or Customer , I should be able to create a support ticket.
 2. As a Technician, I should be able to view all support tickets.

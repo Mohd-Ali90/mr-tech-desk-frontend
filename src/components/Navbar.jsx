@@ -6,6 +6,7 @@ function Navbar() {
   return (
     <nav>
       <Link to='/'>Homepage</Link> 
+      <Link to='/tickets'>List All Tickets</Link>
       {user 
       ? 
       (<>

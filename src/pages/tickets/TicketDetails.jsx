@@ -39,7 +39,6 @@ function TicketDetails() {
 
   async function handleDeleteTicket() {
     await deleteTicketById(ticketId)
-    navigate('/tickets')
   }
 
   async function handleDeleteReply(replyId){

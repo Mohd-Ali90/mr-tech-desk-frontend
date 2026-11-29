@@ -8,8 +8,6 @@ function CreateTicket() {
     title: '',
     description:'',
     affectedDevice:'',
-    email:'',
-    contactNumber:0,
     severity:'Low',
     supportingLink:'',
     isApproved:'Pending',
@@ -58,24 +56,6 @@ function CreateTicket() {
         id="affectedDevice"
         name="affectedDevice"
         value={formData.affectedDevice}
-        onChange={handleChange}
-        />
-
-        <label htmlFor="email">Email:</label>
-        <input 
-        type="text" 
-        id="email"
-        name="email"
-        value={formData.email}
-        onChange={handleChange}
-        />
-
-        <label htmlFor="contactNumber">Contact Number:</label>
-        <input 
-        type="number" 
-        id="contactNumber"
-        name="contactNumber"
-        value={formData.contactNumber}
         onChange={handleChange}
         />
 

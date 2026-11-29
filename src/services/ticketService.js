@@ -10,3 +10,20 @@ export async function getAllTickets(){
     return response.data
 }
 
+export async function getTicketById(ticketId){
+const response = await api.get(`/tickets/${ticketId}`)
+return response.data
+}
+
+export async function deleteTicketById(ticketId){
+const response = await api.delete(`tickets/${ticketId}`)
+}
+
+export async function createReply(ticketId, replyBody){
+    const response = await api.post(`/tickets/${ticketId}/replies`,replyBody)
+    return response.data
+}
+
+export async function deleteReply(ticketId, replyId){
+    const response = await api.delete(`/tickets/${ticketId}/replies/${replyId}`)
+}

@@ -60,10 +60,11 @@ function TicketDetails() {
           {user._id === ticket.author._id ? (
             <>
               <button onClick={handleDeleteTicket}>Delete Ticket</button>
-              <Link to={`/tickets/${ticketId}/edit`}>Edit Ticket</Link>
             </>
           ) : null}
 
+           {user?.role === "tech" && <Link to={`/tickets/${ticketId}/edit`}>Edit Ticket</Link>}
+            
           <h2>Replies</h2>
           <form onSubmit={handleSubmit}>
             <label htmlFor="text">Text:</label>

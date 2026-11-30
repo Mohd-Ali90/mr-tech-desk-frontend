@@ -124,7 +124,7 @@ http://localhost:5173
 4. As a Techincian , I should be able to verify / approve a ticket for further action.
 5. As a technician , I should be able to close a ticket.
 6. As a Technician , I should be able to edit a ticket.
-7. As a Technician, I should be able to delete a ticket.
+7. As a Technician or Customer, I should be able to delete a ticket.
 8. As an Admin I should be able to assign roles accordingly , whether it is a Technician or a Customer.
 9. As a Technician or Customer, I should be able to post a reply on a ticket.
 10. As a Technician or Customer , I should be able to delete my replies.

@@ -6,7 +6,7 @@ function Navbar() {
   return (
     <nav>
       <Link to='/'>Homepage</Link> 
-      <Link to='/tickets'>List All Tickets</Link>
+      
       {user 
       ? 
       (<>
@@ -18,6 +18,8 @@ function Navbar() {
         <Link to='/sign-up'>Sign Up</Link>
         <Link to='/sign-in'>Sign In</Link>
       </>)}
+
+     {user?.role === "tech" && <Link to='/tickets/'>List All Tickets</Link>}
     </nav>
   )
 }

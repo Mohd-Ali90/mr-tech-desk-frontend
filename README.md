@@ -115,6 +115,7 @@ http://localhost:5173
 
 
 ## ERD
+![ERD diagram](image-2.png)
 
 ## User Stories
 1. As a Technicain or Customer , I should be able to create a support ticket.

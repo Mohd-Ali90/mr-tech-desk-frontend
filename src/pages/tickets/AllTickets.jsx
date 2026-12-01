@@ -21,7 +21,7 @@ function AllTickets() {
 
        {tickets.map((oneTicket)=>
       <div key={oneTicket._id}>
-        <h2>{oneTicket.title}</h2>
+        <h2>{`${oneTicket.title} By ${oneTicket.author.username}`}</h2>
         <Link to={`/tickets/${oneTicket._id}`}>View Ticket Details</Link>
       </div>
       )}

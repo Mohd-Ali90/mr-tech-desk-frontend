@@ -1,6 +1,7 @@
 import React from 'react'
 import {useState, useEffect} from 'react'
 import { getMyTickets } from '../../services/ticketService'
+import { Link } from 'react-router'
 
 function MyTickets() {
 
@@ -16,7 +17,13 @@ function MyTickets() {
   return (
     <div>
         <h1>My Tickets</h1>
-     {tickets.map((oneTicket)=><div key={oneTicket._id}>{oneTicket.title}</div>)}
+
+        {tickets.map((oneTicket)=>
+          <div key={oneTicket._id}>
+          <h2>{oneTicket.title} </h2>
+          <Link to={`/tickets/${oneTicket._id}`}>View Ticket Details</Link>
+          </div> 
+        )}
 
     </div>
   )

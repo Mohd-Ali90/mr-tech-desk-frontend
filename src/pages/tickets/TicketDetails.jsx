@@ -49,6 +49,7 @@ function TicketDetails() {
         <>
           <h2>{ticket.title}</h2>
           <b>By: {ticket.author.username}</b>
+          <Link to={`/admin/${user._id}`}>Customer Contact</Link>
           <p>{ticket.description}</p>
           <a href={ticket.supportingLink} target="_blank" rel="noopener noreferrer">
             link
@@ -63,8 +64,8 @@ function TicketDetails() {
             </>
           ) : null}
 
-           {user?.role === "tech" && <Link to={`/tickets/${ticketId}/edit`}>Edit Ticket</Link>}
-            
+          {user?.role === "tech" && <Link to={`/tickets/${ticketId}/edit`}>Edit Ticket</Link>}
+
           <h2>Replies</h2>
           <form onSubmit={handleSubmit}>
             <label htmlFor="text">Text:</label>

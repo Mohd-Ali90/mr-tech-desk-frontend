@@ -9,6 +9,7 @@ import CreateTicket from "./pages/tickets/CreateTicket";
 import AllTickets from "./pages/tickets/AllTickets";
 import TicketDetails from "./pages/tickets/TicketDetails";
 import EditTicket from "./pages/tickets/EditTicket";
+import MyTickets from "./pages/tickets/MyTickets";
 function App() {
   return (
     <div>
@@ -22,6 +23,7 @@ function App() {
         <Route path='/tickets' element={<AllTickets/>}></Route>
         <Route path="/tickets/:ticketId" element={<ProtectedRoute><TicketDetails/></ProtectedRoute>} />
         <Route path="/tickets/:ticketId/edit" element={<ProtectedRoute><EditTicket/></ProtectedRoute>} />
+        <Route path="/tickets/mytickets" element={<ProtectedRoute><MyTickets/></ProtectedRoute>} />
       </Routes>
     </div>
   );

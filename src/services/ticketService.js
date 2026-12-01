@@ -5,6 +5,11 @@ export async function createTicket(ticketBody){
  return response.data
 }
 
+export async function getMyTickets(){
+    const response = await api.get('/tickets/mytickets')
+    return response.data
+}
+
 export async function getAllTickets(){
     const response = await api.get('/tickets')
     return response.data
@@ -32,3 +37,5 @@ export async function updateTicketById(ticketId, ticketBody){
     const response = await api.put(`/tickets/${ticketId}`,ticketBody)
     return response.data
 }
+
+

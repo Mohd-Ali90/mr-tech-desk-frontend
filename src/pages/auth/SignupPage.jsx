@@ -9,19 +9,21 @@ function Signup() {
     username: "",
     password: "",
     passwordConf: "",
+    email:"",
+    phoneNumber:""
   });
-  const [ submitting, setSubmitting ] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
 
-  const { username, password, passwordConf } = formData;
+  const { username, password, passwordConf, email, phoneNumber } = formData;
 
-  function handleChange(event){
+  function handleChange(event) {
     setError("");
     setFormData({ ...formData, [event.target.name]: event.target.value });
 
   }
 
 
-  async function handleSubmit(event){
+  async function handleSubmit(event) {
     event.preventDefault();
     try {
       setSubmitting(true)
@@ -33,8 +35,8 @@ function Signup() {
     }
   }
 
-  function isFormInvalid(){
-    return !(username && password && password === passwordConf);
+  function isFormInvalid() {
+    return !(username && password && password === passwordConf && email && phoneNumber);
   };
 
   return (
@@ -74,6 +76,14 @@ function Signup() {
             onChange={handleChange}
             required
           />
+        </div>
+        <div>
+          <label htmlFor="email">Email:</label>
+          <input type="email" id="email" value={email} name="email" onChange={handleChange} required />
+        </div>
+        <div>
+          <label htmlFor="phoneNumber">Phone Number:</label>
+          <input type="Number" id="phoneNumber" value={phoneNumber} name="phoneNumber" onChange={handleChange} required />
         </div>
         <div>
           <button disabled={isFormInvalid() || submitting}>{submitting ? 'Signing up...' : 'Sign Up'}</button>

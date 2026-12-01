@@ -1,8 +1,8 @@
-# Project Name Frontend
+# Mr. Tech Desk Frontend
 
 ## Overview
 
-Give quick overview on how it works and how the user can use it
+Mr. Tech Desk is a platform where users can create an account and submit tech support tickets to be handeled by a technician. If for example more details are required from the customer , more details can be shared with the technician via messanging in the replies.
 
 ## Live Application
 
@@ -35,7 +35,8 @@ Only include ones you used on frontend
 
 - User registration and login
 - Protected routes
-- etc.
+- Admin Dashboard
+- Role Management
 
 
 ## Project Structure
@@ -43,15 +44,62 @@ Only include ones you used on frontend
 If you have different structure than this then add or remove from it
 
 ```text
-src/
-├── assets/
-├── components/
-├── context/
-├── pages/
-├── services/
-├── styles/
-├── App.jsx
-└── main.jsx
+|   .env
+|   .gitignore
+|   eslint.config.js
+|   image-1.png
+|   image-2.png
+|   image.png
+|   index.html
+|   package-lock.json
+|   package.json
+|   README.md
+|   \---src
+    |   App.css
+    |   App.jsx
+    |   index.css
+    |   main.jsx
+    |   
+    +---assets
+    |       hero.png
+    |       react.svg
+    |       vite.svg
+    |       
+    +---components
+    |       Navbar.jsx
+    |       ProtectedRoute.jsx
+    |       
+    +---context
+    |       AuthContext.jsx
+    |       
+    +---pages
+    |   |   Dashboard.jsx
+    |   |   Homepage.jsx
+    |   |   UnAuthorizedPage.jsx
+    |   |   
+    |   +---adminDashboard
+    |   |       AllUsers.jsx
+    |   |       CreateUser.jsx
+    |   |       EditUser.jsx
+    |   |       UserDetails.jsx
+    |   |       
+    |   +---auth
+    |   |       SigninPage.jsx
+    |   |       SignupPage.jsx
+    |   |       
+    |   \---tickets
+    |           AllTickets.jsx
+    |           CreateTicket.jsx
+    |           EditTicket.jsx
+    |           MyTickets.jsx
+    |           TicketDetails.jsx
+    |           
+    \---services
+            adminDashboardService.js
+            api.js
+            authService.js
+            ticketService.js
+
 ```
 
 ## Getting Started
@@ -102,16 +150,21 @@ http://localhost:5173
 
 ## Application Routes
 
-| Route                       | Page              | Access         |
-| --------------------------- | ----------------- | -------------- |
-| `/`                         | Home page         | Public         |
-| `/register`                 | Registration page | Public         |
-| `/login`                    | Login page        | Public         |
-| `/products`                 | Product list      | Public         |
-| `/products/:productId`      | Product details   | Public         |
-| `/products/new`             | Create product    | Authenticated  |
-| `/products/:productId/edit` | Edit product      | Owner or admin |
-| `*`                         | Not-found page    | Public         |
+| Route                     | Page                   | Access                     |
+|---------------------------|------------------------|----------------------------|
+| "/"                       | Home Page              | Public                     |
+| "/sign-up"                | Sign Up Page           | Public                     |
+| "/sign-in"                | Sign In Page           | Public                     |
+| "/tickets/create"         | Create Ticket Page     | Public                     |
+| "/tickets"                | List All Tickets Page  | Technician                 |
+| "/tickets/:ticketId"      | Ticket Details Page    | Technician , Customer      |
+| "/tickets/:ticketId/edit" | Edit Ticket Page       | Technician                 |
+| "/tickets/mytickets/"     | List My Tickets Page   | Technician , Customer      |
+| "/admin/allusers"         | List All Users Page    | Administrator              |
+| "/admin/newuser"          | Create New User Page   | Administrator              |
+| "/admin/:userId"          | View User Details Page | Administrator , Technician |
+| "/admin/:userId/edit"     | Edit User Details Page | Administrator              |
+| "/*"                      | Page not Found Page    | Public                     |
 
 
 ## ERD
@@ -132,18 +185,22 @@ http://localhost:5173
 12. As a Technician , I should be able to set the priority of the issue.
 13. As a Customer , I should be able to specify the affected device/system.
 14. As a Customer, I should be able to fill out problem title and summary fields.
-15. As a customer, I should be able to fill out contact details.
+15. As a Technician, I should be able to access the customer contact details via the ticket.
 16. As a Technician or Customer , I should be able to see the time and date that the ticket was created.
+17. As an Admin , I should be able to update a user account(change user credentials).
+18. As an Admin, I should be able to create a user account.
+19. as an Admin, I should be able to delete a user account.
 
 ## Future Enhancements
-
+1. Password recovery feature. 
+2. Email Verification.
 
 ## Team Members
 
-| Name         | GitHub           |
-| ------------ | ---------------- |
-| Student Name | [GitHub profile] |
-| Student Name | [GitHub profile] |
+| Name             | Github                                    | Responsibilities                            |
+|------------------|-------------------------------------------|---------------------------------------------|
+| Nasser Ebrahim   | https://github.com/nasserebrahim321-cyber | -Authentication -User Model -User Routes    |
+| Mohamed Ali Naji | https://github.com/Mohd-Ali90             | -Ticket Model -Ticket Routes -Documentation |
 
 
 ## Credits

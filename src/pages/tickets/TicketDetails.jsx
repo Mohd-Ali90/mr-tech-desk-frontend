@@ -49,7 +49,7 @@ function TicketDetails() {
         <>
           <h2>{ticket.title}</h2>
           <b>By: {ticket.author.username}</b>
-          <Link to={`/admin/${user._id}`}>Customer Contact</Link>
+          {user?.role === "tech" && <Link to={`/admin/${ticket.author._id}`}>Customer Contact Details</Link>}
           <p>{ticket.description}</p>
           <a href={ticket.supportingLink} target="_blank" rel="noopener noreferrer">
             link

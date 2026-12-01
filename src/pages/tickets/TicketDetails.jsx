@@ -34,7 +34,7 @@ function TicketDetails() {
 
   async function handleDeleteTicket() {
     await deleteTicketById(ticketId)
-    navigate('/tickets') // Added: Redirects user after deletion
+    navigate('/tickets/mytickets') // Added: Redirects user after deletion
   }
 
   async function handleDeleteReply(replyId) {

@@ -23,7 +23,7 @@ function CreateTicket() {
    async function handleSubmit(event){
     event.preventDefault()
     const response = await createTicket(formData)
-    navigate('/tickets')
+    navigate('/tickets/mytickets')
   }
 
   return (

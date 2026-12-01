@@ -20,6 +20,8 @@ function Navbar() {
       </>)}
 
      {user?.role === "tech" && <Link to='/tickets/'>List All Tickets</Link>}
+     {user?.role === "tech" && <Link to='/tickets/mytickets'>List My Tickets</Link>}
+     {user?.role === "customer" && <Link to='/tickets/mytickets'>List My Tickets</Link>}
     </nav>
   )
 }

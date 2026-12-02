@@ -68,7 +68,7 @@ function TicketDetails() {
 
             <div className="ticket-information">
               <p>Severity: <strong>{ticket.severity}</strong></p>
-              <p>Approval: <strong>{ticket.isApproved ? "Pending" : "Approved"}</strong></p>
+              <p>Approval: <strong>{ticket.isApproved ? "Approved" : "Pending"}</strong></p>
               <p>Status: <strong>{ticket.status}</strong></p>
               <p>Created At: <strong>{ticket.createdAt}</strong></p>
             </div>

@@ -19,17 +19,17 @@ import UnAuthorizedPage from "./pages/UnAuthorizedPage";
 function App() {
   return (
     <div>
-      <Navbar/>
+      <Navbar />
       <Routes>
         <Route path="/" element={<Homepage />} />
         <Route path="/sign-up" element={<SignupPage />} />
         <Route path="/sign-in" element={<SignInPage />} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-        <Route path="/tickets/create" element={<ProtectedRoute><CreateTicket/></ProtectedRoute>} />
-        <Route path='/tickets' element={<AllTickets/>}></Route>
-        <Route path="/tickets/:ticketId" element={<ProtectedRoute><TicketDetails/></ProtectedRoute>} />
-        <Route path="/tickets/:ticketId/edit" element={<ProtectedRoute><EditTicket/></ProtectedRoute>} />
-        <Route path="/tickets/mytickets" element={<ProtectedRoute><MyTickets/></ProtectedRoute>} />
+        <Route path="/tickets/create" element={<ProtectedRoute><CreateTicket /></ProtectedRoute>} />
+        <Route path='/tickets' element={<AllTickets />}></Route>
+        <Route path="/tickets/:ticketId" element={<ProtectedRoute><TicketDetails /></ProtectedRoute>} />
+        <Route path="/tickets/:ticketId/edit" element={<ProtectedRoute><EditTicket /></ProtectedRoute>} />
+        <Route path="/tickets/mytickets" element={<ProtectedRoute><MyTickets /></ProtectedRoute>} />
 
         <Route path="/admin/allUsers" element={<ProtectedRoute><AllUsers></AllUsers></ProtectedRoute>}></Route>
         <Route path="/admin/newUser" element={<ProtectedRoute><CreateUser></CreateUser></ProtectedRoute>}></Route>

@@ -7,8 +7,8 @@ import { signIn } from '../../services/authService';
 import { useAuth } from '../../context/AuthContext';
 
 
-const SignInForm = ({}) => {
-  const {setUser} = useAuth()
+const SignInForm = ({ }) => {
+  const { setUser } = useAuth()
   const navigate = useNavigate();
   const [error, setError] = useState('');
   const [formData, setFormData] = useState({
@@ -16,17 +16,17 @@ const SignInForm = ({}) => {
     password: '',
   });
 
-  function handleChange(event){
+  function handleChange(event) {
     setFormData({ ...formData, [event.target.name]: event.target.value });
 
 
   }
 
-  async function handleSubmit(event){
+  async function handleSubmit(event) {
     event.preventDefault();
 
   }
-  async function handleSubmit(event){
+  async function handleSubmit(event) {
     event.preventDefault();
     try {
       const signedInUser = await signIn(formData);
@@ -40,13 +40,17 @@ const SignInForm = ({}) => {
   };
 
   return (
-    <main>
-      <h1>Sign In</h1>
+    <main id='main-container'>
       <p className='error'>{error}</p>
       <form autoComplete='off' onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor='email'>Username:</label>
+        <div id='form-header'>
+          <img src='https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAxL3JtNjA5LXNvbGlkaWNvbi13LTAwMi1wLnBuZw.png'></img>
+          <h1>Sign In</h1>
+        </div>
+        <div id='entry'>
+          <label htmlFor='email' id='label_text'>Username:</label>
           <input
+            className='entry-input'
             type='text'
             autoComplete='off'
             id='username'
@@ -56,9 +60,10 @@ const SignInForm = ({}) => {
             required
           />
         </div>
-        <div>
-          <label htmlFor='password'>Password:</label>
+        <div id='entry'>
+          <label htmlFor='password' id='label_text'>Password:</label>
           <input
+            className='entry-input'
             type='password'
             autoComplete='off'
             id='password'
@@ -68,7 +73,7 @@ const SignInForm = ({}) => {
             required
           />
         </div>
-        <div>
+        <div id='form-footer'>
           <button>Sign In</button>
           <button onClick={() => navigate('/')}>Cancel</button>
         </div>

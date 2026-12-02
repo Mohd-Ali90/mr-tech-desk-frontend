@@ -6,19 +6,19 @@ Mr. Tech Desk is a platform where users can create an account and submit tech su
 
 ## Live Application
 
-- **Frontend:** Deployed frontend
-- **Backend API:** Deployed Backend
-- **Backend Repository:** Backend Github Repository
+- **Frontend:** https://mr-tech-desk-frontend.netlify.app/
+- **Backend API:** https://mr-tech-desk-backend.onrender.com/
+- **Backend Repository:** https://github.com/Mohd-Ali90/mr-tech-desk-backend
 
 ## Screenshots
 
 ### Home Page
-
+![homepage screenshot](image-3.png)
 
 ### Feature Page
-
+![feature screenshot](image-4.png)
 ### Other pages
-
+![create ticket screenshot](image-5.png)
 
 
 ## Technologies Used
@@ -117,8 +117,8 @@ The backend API has to be working. LINK TO THE BACKEND API
 ### 1. Clone the repository
 
 ```bash
-git clone FRONTEND_REPOSITORY_URL
-cd FRONTEND_REPOSITORY_NAME
+git clone https://github.com/Mohd-Ali90/mr-tech-desk-frontend
+cd mr-tech0desk-frontend
 ```
 
 ### 2. Install dependencies
@@ -150,21 +150,22 @@ http://localhost:5173
 
 ## Application Routes
 
-| Route                     | Page                   | Access                     |
-|---------------------------|------------------------|----------------------------|
-| "/"                       | Home Page              | Public                     |
-| "/sign-up"                | Sign Up Page           | Public                     |
-| "/sign-in"                | Sign In Page           | Public                     |
-| "/tickets/create"         | Create Ticket Page     | Public                     |
-| "/tickets"                | List All Tickets Page  | Technician                 |
-| "/tickets/:ticketId"      | Ticket Details Page    | Technician , Customer      |
-| "/tickets/:ticketId/edit" | Edit Ticket Page       | Technician                 |
-| "/tickets/mytickets/"     | List My Tickets Page   | Technician , Customer      |
-| "/admin/allusers"         | List All Users Page    | Administrator              |
-| "/admin/newuser"          | Create New User Page   | Administrator              |
-| "/admin/:userId"          | View User Details Page | Administrator , Technician |
-| "/admin/:userId/edit"     | Edit User Details Page | Administrator              |
-| "/*"                      | Page not Found Page    | Public                     |
+| Route                     | Page                   | Access                        |
+|---------------------------|------------------------|-------------------------------|
+| "/"                       | Home Page              | Public                        |
+| "/sign-up"                | Sign Up Page           | Public                        |
+| "/sign-in"                | Sign In Page           | Public                        |
+| "/tickets/create"         | Create Ticket Page     | Public                        |
+| "/tickets"                | List All Tickets Page  | Technician                    |
+| "/tickets/:ticketId"      | Ticket Details Page    | Technician , Customer         |
+| "/tickets/:ticketId/edit" | Edit Ticket Page       | Technician                    |
+| "/tickets/mytickets/"     | List My Tickets Page   | Technician , Customer         |
+| "/admin/allusers"         | List All Users Page    | Administrator                 |
+| "/admin/newuser"          | Create New User Page   | Administrator                 |
+| "/admin/:userId"          | View User Details Page | Administrator , Technician    |
+| "/admin/:userId/edit"     | Edit User Details Page | Administrator                 |
+| "/*"                      | Page not Found Page    | Public                        |
+| "/dashboard"              | Dashboard Page         | Customer , Technician , Admin |
 
 
 ## ERD

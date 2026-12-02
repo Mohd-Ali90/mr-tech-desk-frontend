@@ -1,30 +1,29 @@
 import React from 'react'
-import {useState, useEffect} from 'react'
+import { useState, useEffect } from 'react'
 import { getMyTickets } from '../../services/ticketService'
 import { Link } from 'react-router'
 
 function MyTickets() {
 
-    const [tickets , setTickets] = useState([])
+  const [tickets, setTickets] = useState([])
 
-   async function loadTickets(){
-     const response = await getMyTickets()
-     setTickets(response)
-   }
+  async function loadTickets() {
+    const response = await getMyTickets()
+    setTickets(response)
+  }
 
-   useEffect(()=>{loadTickets()},[])
+  useEffect(() => { loadTickets() }, [])
 
   return (
-    <div>
-        <h1>My Tickets</h1>
+    <div className="my-tickets-container">
+      <h1>My Tickets</h1>
 
-        {tickets.map((oneTicket)=>
-          <div key={oneTicket._id}>
-          <h2>{oneTicket.title} </h2>
-          <Link to={`/tickets/${oneTicket._id}`}>View Ticket Details</Link>
-          </div> 
-        )}
-
+      {tickets.map((oneTicket) =>
+        <div className="my-ticket-card" key={oneTicket._id}>
+          <h2>{oneTicket.title}</h2>
+          <Link to={`/tickets/${oneTicket._id}`}>View Ticket Details →</Link>
+        </div>
+      )}
     </div>
   )
 }

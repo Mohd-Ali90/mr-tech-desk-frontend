@@ -18,31 +18,60 @@ const UserDetails = () => {
     useEffect(() => { getOneUser() }, [])
 
     return (
-        <div>
+        <div className="user-details-container">
             <h1>User Details</h1>
-            {oneUser ? <>
-                <div>
-                    <label>Username : {oneUser?.username}</label>
-                    <br />
-                    <label>Email : {oneUser.email}</label>
-                    <br />
-                    <label>Phone Number : {oneUser.phoneNumber}</label>
-                    <br />
-                    {user.role === 'admin' ? <>
-                        <label>Is User Account Verified ? : </label> <input type="checkbox" name="isVerified" id="isVerified" checked={oneUser.isVerified} />
-                        <br />
-                        <label htmlFor='pToken'>Reset Password Token : </label>
-                        <textarea id='pToken' name='pToken' value={oneUser.resetPasswordToken}></textarea>
-                        <br />
-                        <label> Reset Password Expires : {oneUser.resetPasswordExpires}</label>
-                        <br />
-                        <label> Role : {oneUser.role}</label></> : null}
 
+            {oneUser ? (
+                <div className="user-details-card">
 
+                    <div className="user-profile-header">
+                        <h2>{oneUser.username}</h2>
+                        <span className={`user-role ${oneUser.role}`}>
+                            {oneUser.role}
+                        </span>
+                    </div>
+
+                    <div className="user-details-info">
+                        <p><strong>Username:</strong> {oneUser.username}</p>
+                        <p><strong>Email:</strong> {oneUser.email}</p>
+                        <p><strong>Phone Number:</strong> {oneUser.phoneNumber}</p>
+                    </div>
+
+                    {user.role === 'admin' ? (
+                        <div className="admin-user-info">
+                            <h3>Administrator Information</h3>
+
+                            <div className="verification-info">
+                                <label htmlFor="isVerified">Account Verified:</label>
+                                <input
+                                    type="checkbox"
+                                    name="isVerified"
+                                    id="isVerified"
+                                    checked={oneUser.isVerified}
+                                    readOnly
+                                />
+                            </div>
+
+                            <label htmlFor="pToken">Reset Password Token:</label>
+                            <textarea
+                                id="pToken"
+                                name="pToken"
+                                value={oneUser.resetPasswordToken || ""}
+                                readOnly
+                            />
+
+                            <p><strong>Reset Password Expires:</strong> {oneUser.resetPasswordExpires || "N/A"}</p>
+                            <p><strong>Role:</strong> {oneUser.role}</p>
+                        </div>
+                    ) : null}
 
                 </div>
-            </> : <><div>user not found</div></>}
-
+            ) : (
+                <div className="user-not-found">
+                    <h2>User Not Found</h2>
+                    <p>The requested user account could not be found.</p>
+                </div>
+            )}
         </div>
     )
 }

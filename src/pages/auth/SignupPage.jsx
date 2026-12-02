@@ -9,8 +9,8 @@ function Signup() {
     username: "",
     password: "",
     passwordConf: "",
-    email:"",
-    phoneNumber:""
+    email: "",
+    phoneNumber: ""
   });
   const [submitting, setSubmitting] = useState(false)
 
@@ -40,11 +40,14 @@ function Signup() {
   };
 
   return (
-    <main>
-      <h1>Sign Up</h1>
+    <main id='main-container'>
       <p className="error">{error}</p>
       <form onSubmit={handleSubmit}>
-        <div>
+        <div id="form-header">
+          <img src='https://images.rawpixel.com/image_png_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAxL3JtNjA5LXNvbGlkaWNvbi13LTAwMi1wLnBuZw.png'></img>
+          <h1>Sign Up</h1>
+        </div>
+        <div id='entry'>
           <label htmlFor="username">Username:</label>
           <input
             type="text"
@@ -55,7 +58,7 @@ function Signup() {
             required
           />
         </div>
-        <div>
+        <div id='entry'>
           <label htmlFor="password">Password:</label>
           <input
             type="password"
@@ -66,7 +69,7 @@ function Signup() {
             required
           />
         </div>
-        <div>
+        <div id='entry'>
           <label htmlFor="confirm">Confirm Password:</label>
           <input
             type="password"
@@ -77,15 +80,15 @@ function Signup() {
             required
           />
         </div>
-        <div>
+        <div id='entry'>
           <label htmlFor="email">Email:</label>
           <input type="email" id="email" value={email} name="email" onChange={handleChange} required />
         </div>
-        <div>
+        <div id='entry'>
           <label htmlFor="phoneNumber">Phone Number:</label>
           <input type="Number" id="phoneNumber" value={phoneNumber} name="phoneNumber" onChange={handleChange} required />
         </div>
-        <div>
+        <div id='form-footer'>
           <button disabled={isFormInvalid() || submitting}>{submitting ? 'Signing up...' : 'Sign Up'}</button>
           <button onClick={() => navigate("/")}>Cancel</button>
         </div>

@@ -40,29 +40,42 @@ const EditUser = () => {
 
     return (
         <>
-            <div>
-                <h1>Edit User</h1>
-                <form onSubmit={handleSubmit}>
-                    <label htmlFor="username">Username : </label>
-                    <input type="text" name="username" id="username" value={formData.username} onChange={handleChange} />
+            <div className="create-user-container">
+                <div className="create-user-card">
 
-                    <label htmlFor="password">Password : </label>
-                    <input type="text" name="password" id="password" value={formData.password} onChange={handleChange} />
+                    <h1>Edit User</h1>
+                    <form onSubmit={handleSubmit}>
+                        <div className="create-user-group">
+                            <label htmlFor="username">Username : </label>
+                            <input type="text" name="username" id="username" value={formData.username} onChange={handleChange} />
+                        </div>
 
-                    <label htmlFor="email">Email : </label>
-                    <input type="email" name="email" id="email" value={formData.email} onChange={handleChange} />
+                        <div className="create-user-group">
+                            <label htmlFor="password">Password : </label>
+                            <input type="text" name="password" id="password" value={formData.password} onChange={handleChange} />
+                        </div>
 
-                    <label htmlFor="phoneNumber">Phone Number : </label>
-                    <input type="number" name="phoneNumber" id="phoneNumber" value={formData.phoneNumber} onChange={handleChange} />
+                        <div className="create-user-group">
+                            <label htmlFor="email">Email : </label>
+                            <input type="email" name="email" id="email" value={formData.email} onChange={handleChange} />
+                        </div>
 
-                    <label htmlFor="role">Role : </label>
-                    <select name="role" id="role" value={formData.role} onChange={handleChange}>
-                        <option value="customer">Customer</option>
-                        <option value="tech">Tech</option>
-                        <option value="admin">Admin</option>
-                    </select>
-                    <button>Edit User</button>
-                </form>
+                        <div className="create-user-group">
+                            <label htmlFor="phoneNumber">Phone Number : </label>
+                            <input type="number" name="phoneNumber" id="phoneNumber" value={formData.phoneNumber} onChange={handleChange} />
+                        </div>
+
+                        <div className="create-user-group">
+                            <label htmlFor="role">Role : </label>
+                            <select name="role" id="role" value={formData.role} onChange={handleChange}>
+                                <option value="customer">Customer</option>
+                                <option value="tech">Tech</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <button>Edit User</button>
+                    </form>
+                </div>
 
             </div>
         </>

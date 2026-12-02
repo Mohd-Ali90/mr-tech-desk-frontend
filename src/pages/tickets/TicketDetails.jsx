@@ -43,51 +43,73 @@ function TicketDetails() {
   }
 
   return (
-    <div>
+    <div className="ticket-details-container">
       <h1>Ticket Details</h1>
+
       {ticket ? (
         <>
-          <h2>{ticket.title}</h2>
-          <b>By: {ticket.author.username}</b>
-          {user?.role === "tech" && <Link to={`/admin/${ticket.author._id}`}>Customer Contact Details</Link>}
-          <p>{ticket.description}</p>
-          <a href={ticket.supportingLink} target="_blank" rel="noopener noreferrer">
-            link
-          </a>
-          <p>Severity : {ticket.severity}</p>
-          <p>Approval: {ticket.isApproved}</p>
-          <p>Status: {ticket.status}</p>
-          <p>Created At: {ticket.createdAt}</p>
-          {user._id === ticket.author._id || user.role==="tech" ? (
-            <>
-              <button onClick={handleDeleteTicket}>Delete Ticket</button>
-            </>
-          ) : null}
+          <div className="ticket-details-card">
+            <h2>{ticket.title}</h2>
 
-          {user?.role === "tech" && <Link to={`/tickets/${ticketId}/edit`}>Edit Ticket</Link>}
+            <b>By: {ticket.author.username}</b>
 
-          <h2>Replies</h2>
-          <form onSubmit={handleSubmit}>
-            <label htmlFor="text">Text:</label>
-            <input
-              type="text"
-              id="text"
-              name="text"
-              value={formData.text}
-              onChange={handleChange}
-            />
-            <button>Create Reply</button>
-          </form>
+            {user?.role === "tech" && (
+              <Link to={`/admin/${ticket.author._id}`} className="customer-contact-link">
+                Customer Contact Details
+              </Link>
+            )}
 
-          {replies.map((oneReply) => (
-            <div key={oneReply._id}>
-              <p>{oneReply.text}</p>
-              <p>By: {oneReply.author.username}</p>
-              <button type="button" onClick={() => handleDeleteReply(oneReply._id)}>
-                Delete Reply
-              </button>
+            <p className="ticket-description">{ticket.description}</p>
+
+            <a href={ticket.supportingLink} target="_blank" rel="noopener noreferrer">
+              View Supporting Link
+            </a>
+
+            <div className="ticket-information">
+              <p>Severity: <strong>{ticket.severity}</strong></p>
+              <p>Approval: <strong>{ticket.isApproved ? "Pending" : "Approved"}</strong></p>
+              <p>Status: <strong>{ticket.status}</strong></p>
+              <p>Created At: <strong>{ticket.createdAt}</strong></p>
             </div>
-          ))}
+
+            {user._id === ticket.author._id || user.role === "tech" ? (
+              <button className="delete-ticket-btn" onClick={handleDeleteTicket}>
+                Delete Ticket
+              </button>
+            ) : null}
+
+            {user?.role === "tech" && (
+              <Link className="edit-ticket-link" to={`/tickets/${ticketId}/edit`}>
+                Edit Ticket
+              </Link>
+            )}
+          </div>
+
+          <div className="replies-section">
+            <h2>Replies</h2>
+
+            <form className="reply-form" onSubmit={handleSubmit}>
+              <label htmlFor="text">Write a Reply:</label>
+              <input
+                type="text"
+                id="text"
+                name="text"
+                value={formData.text}
+                onChange={handleChange}
+              />
+              <button>Create Reply</button>
+            </form>
+
+            {replies.map((oneReply) => (
+              <div className="reply-card" key={oneReply._id}>
+                <p>{oneReply.text}</p>
+                <p>By: {oneReply.author.username}</p>
+                <button type="button" onClick={() => handleDeleteReply(oneReply._id)}>
+                  Delete Reply
+                </button>
+              </div>
+            ))}
+          </div>
         </>
       ) : null}
     </div>

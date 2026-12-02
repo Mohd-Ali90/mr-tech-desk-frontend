@@ -44,6 +44,7 @@ function TicketDetails() {
 
   return (
     <div className="ticket-details-container">
+      <title>Ticket Details</title>
       <h1>Ticket Details</h1>
 
       {ticket ? (

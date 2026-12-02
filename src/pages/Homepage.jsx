@@ -3,6 +3,7 @@ import React from 'react'
 function Homepage() {
   return (
     <div className='welcome-container'>
+      <title>Homepage</title>
       <h1>Welcome to Mr. Tech Desk</h1>
 
       <h2>Facing Tech issues?</h2>

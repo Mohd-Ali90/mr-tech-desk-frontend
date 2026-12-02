@@ -39,6 +39,7 @@ function EditTicket() {
 
   return (
     <div className="create-ticket-container">
+      <title>Edit Ticket</title>
       <h1>Edit Ticket</h1>
 
       <p className="form-subtitle">Please provide details about your technical issue.</p>

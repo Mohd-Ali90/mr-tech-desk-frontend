@@ -28,6 +28,7 @@ function CreateTicket() {
 
   return (
     <div className="create-ticket-container">
+      <title>Create A Ticket</title>
 
       <h1>Create A Ticket</h1>
       <p className="form-subtitle">Please provide details about your technical issue.</p>

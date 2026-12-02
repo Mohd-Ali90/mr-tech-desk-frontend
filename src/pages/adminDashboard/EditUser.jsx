@@ -41,6 +41,7 @@ const EditUser = () => {
     return (
         <>
             <div className="create-user-container">
+                <title>Edit User</title>
                 <div className="create-user-card">
 
                     <h1>Edit User</h1>

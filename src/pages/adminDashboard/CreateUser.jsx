@@ -27,6 +27,7 @@ const CreateUser = () => {
     return (
         <>
             <div className="create-user-container">
+                <title>Create A User</title>
                 <div className="create-user-card">
                     <h1>Create New User</h1>
                     <p className="create-user-subtitle">Add a new account to the system.</p>

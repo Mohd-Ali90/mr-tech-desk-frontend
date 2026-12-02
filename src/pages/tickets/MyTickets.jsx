@@ -16,6 +16,7 @@ function MyTickets() {
 
   return (
     <div className="my-tickets-container">
+      <title>My Tickets</title>
       <h1>My Tickets</h1>
 
       {tickets.map((oneTicket) =>

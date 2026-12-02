@@ -18,6 +18,7 @@ function AllTickets() {
   return (
     <>
       <div className="ticket-list-container">
+        <title>All Tickets</title>
 
         <h1>Ticket List</h1>
         <p className="ticket-list-subtitle">Browse and manage submitted support tickets.</p>

@@ -26,6 +26,7 @@ const AllUsers = () => {
     return (
         <>
             <div className="users-dashboard">
+                <title>Admin Dashboard</title>
                 <div className="users-header">
                     <div>
                         <h1>Users Management</h1>

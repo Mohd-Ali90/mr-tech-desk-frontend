@@ -41,6 +41,7 @@ function Signup() {
 
   return (
     <main id='main-container'>
+      <title>Sign Up</title>
       <p className="error">{error}</p>
       <form onSubmit={handleSubmit}>
         <div id="form-header">

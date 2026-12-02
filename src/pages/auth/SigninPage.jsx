@@ -41,6 +41,7 @@ const SignInForm = ({ }) => {
 
   return (
     <main id='main-container'>
+      <title>Sign in</title>
       <p className='error'>{error}</p>
       <form autoComplete='off' onSubmit={handleSubmit}>
         <div id='form-header'>

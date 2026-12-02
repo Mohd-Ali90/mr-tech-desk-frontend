@@ -19,6 +19,7 @@ const UserDetails = () => {
 
     return (
         <div className="user-details-container">
+            <title>User Details</title>
             <h1>User Details</h1>
 
             {oneUser ? (

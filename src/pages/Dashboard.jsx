@@ -5,6 +5,7 @@ function Dashboard({ }) {
   const { user } = useAuth()
   return (
     <div>
+      <title>Dashboard</title>
       <div className="dashboard-container">
 
         <div className="dashboard-header">

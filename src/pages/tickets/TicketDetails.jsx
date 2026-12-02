@@ -58,7 +58,7 @@ function TicketDetails() {
           <p>Approval: {ticket.isApproved}</p>
           <p>Status: {ticket.status}</p>
           <p>Created At: {ticket.createdAt}</p>
-          {user._id === ticket.author._id ? (
+          {user._id === ticket.author._id || user.role==="tech" ? (
             <>
               <button onClick={handleDeleteTicket}>Delete Ticket</button>
             </>
